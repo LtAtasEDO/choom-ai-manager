@@ -31,6 +31,6 @@
   ],
   "readme": "README.md",
   "url": "https://github.com/LtAtasEDO/choom-ai-manager",
-  "manifest": "https://github.com/LtAtasEDO/choom-ai-manager/releases/download/v0.1.7-alpha/module.json",
-  "download": "https://github.com/LtAtasEDO/choom-ai-manager/releases/download/v0.1.7-alpha/module.zip"
+  "manifest": "https://github.com/LtAtasEDO/choom-ai-manager/releases/download/0.1.7-alpha/module.json",
+  "download": "https://github.com/LtAtasEDO/choom-ai-manager/releases/download/0.1.7-alpha/module.zip"
 }
