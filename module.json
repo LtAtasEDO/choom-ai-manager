@@ -1,0 +1,36 @@
+{
+  "id": "choom-ai-manager",
+  "title": "Choom AI Manager",
+  "description": "Multi-profile AI companion manager for Foundry VTT (v12 / v13 / v14). Create isolated Agents, smart weapons, terminals, or NPCs with local or cloud LLMs, GM-controlled inference and permission checks, auto-generated GM/Player macros, optional Holophone & Simple Calendar integration, and 2077 / 2045 RED / CitiNet themes.",
+  "version": "0.1.7-alpha",
+  "authors": [
+    {
+      "name": "LtAtasEDO"
+    }
+  ],
+  "license": "MIT",
+  "compatibility": {
+    "minimum": "12",
+    "verified": "13",
+    "maximum": "14"
+  },
+  "relationships": {
+    "recommends": [
+      {
+        "id": "holophone",
+        "type": "module",
+        "reason": "Optional in-world Cyberpunk messenger integration for direct PC-to-AI messaging."
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/choom-ai-manager.mjs"
+  ],
+  "styles": [
+    "styles/choom-ai-manager.css"
+  ],
+  "readme": "README.md",
+  "url": "https://github.com/LtAtasEDO/choom-ai-manager",
+  "manifest": "https://github.com/LtAtasEDO/choom-ai-manager/releases/download/v0.1.7-alpha/module.json",
+  "download": "https://github.com/LtAtasEDO/choom-ai-manager/releases/download/v0.1.7-alpha/module.zip"
+}
