@@ -2,10 +2,11 @@
 
 All notable changes to **Choom AI Manager** will be documented in this file.
 
-## 0.1.7 - Strict ChatMessage Target-Binding & Socket-Only Hook Removal
+## 0.1.7-alpha - Strict ChatMessage Target-Binding & Socket-Only Hook Removal
 
 - **Strict Target-Binding (`resolveVerifiedInboundFromMessage()`):** Unified `routeChatMessage()` and `registerCustomInboundHook()` behind one shared resolver so the `ChatMessage` itself must prove which AI profile was addressed (via Direct Link flag, Holophone recipient, Custom Flag Namespace `profileId`/`handle`, or native `@handle` / `/ai handle` prefix). A custom hook can no longer hijack unrelated table chat or cross-route between a player's multiple AI profiles (e.g., Agent, Smartgun, Terminal).
 - **Removed Socket-Only Custom Hook Backdoor:** Removed the `customHookAllowSocketOnly` option entirely. Every AI request now requires a Foundry-authenticated `ChatMessage` from a verified non-GM `OWNER`; socket-only third-party modules should call `game.choomAiManager.send({ handle, text, isPublic })` from the player client.
+- **Bundled Macro Icon Rename:** Renamed `assets/ai-svgrepo-com.svg` to `assets/cam.svg` for cleaner asset naming. Updated the module's macro icon reference accordingly.
 
 ## 0.1.6 - GM-Private Vault Storage & Unified Inbound ChatMessage Validation
 
