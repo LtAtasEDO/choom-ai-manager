@@ -1,0 +1,545 @@
+/* Choom AI Manager v0.1.7-alpha — Bodega / Choom Trade / CitiNet Inspired Themes (Foundry v12–v14) */
+
+/* Base Theme: 2077 (Choom Trade inspired — Yellow Banner, Cyan & Yellow Accents, Dark Grid) */
+.cam-root,
+.cam-chat-card {
+  --cam-font: "Roboto", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --cam-bg: #0a0f14;
+  --cam-grid: rgba(0, 229, 255, 0.035);
+  --cam-surface: #111821;
+  --cam-surface-2: #0c1219;
+  --cam-border: #1f3b4d;
+  --cam-border-soft: #172b38;
+  --cam-accent: #00e5ff;
+  --cam-accent-soft: #f7e625;
+  --cam-accent-bg: #122634;
+  --cam-accent-hover: #1b3a4f;
+  --cam-banner-bg: #f7e625;
+  --cam-banner-text: #0a0f14;
+  --cam-banner-sub: #222930;
+  --cam-text: #eaf4f8;
+  --cam-muted: #8ea8b8;
+  --cam-danger: #ff5c6c;
+  --cam-danger-bg: #3d1820;
+  --cam-warn: #f7e625;
+  --cam-ok: #4ce39e;
+}
+
+/* 2045 RED Theme (Bodega Manager inspired — Bold Red Banner, Charcoal Grid, Crisp White/Red) */
+.cam-root[data-cam-theme="2045"],
+.cam-chat-card[data-cam-theme="2045"] {
+  --cam-bg: #0d0f12;
+  --cam-grid: rgba(255, 255, 255, 0.025);
+  --cam-surface: #15181d;
+  --cam-surface-2: #101216;
+  --cam-border: #333842;
+  --cam-border-soft: #252931;
+  --cam-accent: #e64539;
+  --cam-accent-soft: #ff6b5f;
+  --cam-accent-bg: #261617;
+  --cam-accent-hover: #3b1e20;
+  --cam-banner-bg: #e64539;
+  --cam-banner-text: #0b0c0e;
+  --cam-banner-sub: #1c1010;
+  --cam-text: #f0f2f5;
+  --cam-muted: #9ba3b0;
+  --cam-danger: #ff5c5c;
+  --cam-danger-bg: #45181a;
+  --cam-warn: #f5c96b;
+  --cam-ok: #5be3a5;
+}
+
+/* CitiNet Neutral Theme (CitiNet Terminal Manager inspired — Clean Obsidian, Gold & Subtle Cyan) */
+.cam-root[data-cam-theme="citinet"],
+.cam-chat-card[data-cam-theme="citinet"] {
+  --cam-bg: #0b0e12;
+  --cam-grid: rgba(255, 255, 255, 0.02);
+  --cam-surface: #12161c;
+  --cam-surface-2: #0e1116;
+  --cam-border: #2a313c;
+  --cam-border-soft: #1f252e;
+  --cam-accent: #f2c94c;
+  --cam-accent-soft: #f2c94c;
+  --cam-accent-bg: #1c222b;
+  --cam-accent-hover: #28303d;
+  --cam-banner-bg: #12161c;
+  --cam-banner-text: #f5f7fa;
+  --cam-banner-sub: #f2c94c;
+  --cam-text: #eef1f5;
+  --cam-muted: #949fab;
+  --cam-danger: #f05a5a;
+  --cam-danger-bg: #3a191c;
+  --cam-warn: #f2c94c;
+  --cam-ok: #46d99a;
+}
+
+/* ApplicationV2 / Dialog shell */
+.cam-window .window-content {
+  background: var(--cam-bg, #0a0f14);
+  color: var(--cam-text, #eaf4f8);
+  padding: 0;
+  overflow-y: auto;
+}
+.cam-window .dialog-content {
+  overflow: visible;
+}
+.cam-root,
+.cam-root * {
+  box-sizing: border-box;
+  font-family: var(--cam-font);
+}
+.cam-root {
+  background-color: var(--cam-bg);
+  background-image:
+    linear-gradient(to right, var(--cam-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--cam-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--cam-text);
+  padding: 14px;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 100%;
+}
+
+/* Lock down heading typography so Foundry/CPR serif fonts never bleed in */
+.cam-root h2,
+.cam-root h3,
+.cam-root h4,
+.cam-chat-card strong {
+  font-family: var(--cam-font) !important;
+  text-transform: uppercase;
+  border: 0 !important;
+}
+
+/* Header Banner (Bodega / Choom Trade clipped corner; CitiNet clean gold rule) */
+.cam-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--cam-banner-bg);
+  color: var(--cam-banner-text);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+  flex-wrap: wrap;
+}
+.cam-root[data-cam-theme="citinet"] .cam-header {
+  clip-path: none;
+  border-bottom: 2px solid var(--cam-accent);
+  padding: 10px 4px 12px;
+  background: transparent;
+}
+.cam-header-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cam-banner-sub);
+  margin: 0 0 2px;
+}
+.cam-header-title h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--cam-banner-text);
+  line-height: 1.1;
+}
+.cam-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cam-header-controls select {
+  background: rgba(10, 14, 18, 0.88) !important;
+  color: #f0f4f8 !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  width: auto !important;
+  font-weight: 600;
+}
+.cam-pause-btn {
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 6px 12px !important;
+  background: #101419 !important;
+  color: #f5f7fa !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+.cam-pause-btn.is-paused {
+  background: #8f1d24 !important;
+  border-color: #ff8a93 !important;
+  color: #fff !important;
+}
+.cam-paused-banner {
+  background: var(--cam-danger-bg);
+  border: 1px solid var(--cam-danger);
+  color: #ffe3e6;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Status bar */
+.cam-status-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  background: var(--cam-surface);
+  border: 1px solid var(--cam-border);
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+.cam-status-strip > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.cam-status-strip span {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cam-muted);
+}
+.cam-status-strip b {
+  font-size: 12px;
+  color: var(--cam-text);
+  overflow-wrap: anywhere;
+}
+
+/* Collapsible Sections */
+.cam-section {
+  background: var(--cam-surface);
+  border: 1px solid var(--cam-border);
+  border-radius: 4px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cam-section > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--cam-accent-soft);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--cam-border-soft);
+  margin-bottom: 6px;
+  user-select: none;
+}
+.cam-section:not([open]) > summary {
+  border-bottom: 0;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.cam-section > summary::-webkit-details-marker {
+  display: none;
+}
+.cam-section > summary::before {
+  content: "▸ ";
+  color: var(--cam-accent);
+  margin-right: 4px;
+}
+.cam-section[open] > summary::before {
+  content: "▾ ";
+}
+.cam-section > summary small {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--cam-muted);
+}
+
+.cam-subcard {
+  background: var(--cam-surface-2);
+  border: 1px solid var(--cam-border-soft);
+  border-radius: 4px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cam-subcard h4 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--cam-accent-soft);
+  border-bottom: 1px dashed var(--cam-border-soft) !important;
+  padding-bottom: 4px;
+}
+
+.cam-help {
+  margin: 0;
+  font-size: 12px;
+  color: var(--cam-muted);
+}
+.cam-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.cam-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.cam-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.cam-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  min-width: 0;
+}
+.cam-field span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cam-accent-soft);
+}
+.cam-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--cam-text);
+  cursor: pointer;
+}
+
+/* Unified dark form controls */
+.cam-root input[type="text"],
+.cam-root input[type="password"],
+.cam-root input:not([type]),
+.cam-root select,
+.cam-root textarea {
+  background: #0b0e12;
+  color: var(--cam-text);
+  border: 1px solid var(--cam-border);
+  border-radius: 3px;
+  padding: 6px 8px;
+  font-size: 12px;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+}
+.cam-root input:focus,
+.cam-root select:focus,
+.cam-root textarea:focus {
+  outline: none;
+  border-color: var(--cam-accent);
+}
+.cam-root select option {
+  background: #0b0e12;
+  color: var(--cam-text);
+}
+.cam-root select[multiple] {
+  min-height: 92px;
+  padding: 4px;
+}
+.cam-root textarea {
+  min-height: 64px;
+  resize: vertical;
+}
+.cam-root input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--cam-accent);
+  cursor: pointer;
+}
+.cam-root button {
+  background: var(--cam-accent-bg);
+  border: 1px solid var(--cam-accent);
+  color: var(--cam-text);
+  border-radius: 3px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  width: auto;
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+.cam-root button:hover:not(:disabled) {
+  background: var(--cam-accent-hover);
+}
+.cam-root button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.cam-root button.cam-btn-danger {
+  background: var(--cam-danger-bg);
+  border-color: var(--cam-danger);
+}
+.cam-root button.cam-btn-muted {
+  background: var(--cam-surface-2);
+  border-color: var(--cam-border);
+}
+
+/* Profile tabs / list */
+.cam-profile-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cam-profile-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 3px;
+  border: 1px solid var(--cam-border);
+  background: var(--cam-surface-2);
+  color: var(--cam-text);
+  cursor: pointer;
+  font-size: 12px;
+}
+.cam-profile-pill.is-active {
+  border-color: var(--cam-accent);
+  background: var(--cam-accent-bg);
+  font-weight: 800;
+}
+.cam-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--cam-border);
+  color: var(--cam-accent-soft);
+}
+.cam-badge.is-off {
+  color: var(--cam-muted);
+  opacity: 0.7;
+}
+
+/* Preformatted output */
+.cam-pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 220px;
+  overflow-y: auto;
+  background: #080b0e;
+  border: 1px solid var(--cam-border-soft);
+  color: var(--cam-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: 11px;
+  padding: 8px;
+  border-radius: 3px;
+  margin: 0;
+}
+.cam-pre:empty {
+  display: none;
+}
+
+/* Drafts & Appointments */
+.cam-draft {
+  background: var(--cam-surface-2);
+  border: 1px solid var(--cam-border);
+  border-left: 3px solid var(--cam-accent);
+  border-radius: 3px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cam-draft blockquote {
+  margin: 0;
+  padding: 4px 8px;
+  border-left: 2px solid var(--cam-border);
+  color: var(--cam-text);
+  white-space: pre-wrap;
+}
+.cam-error {
+  color: var(--cam-danger);
+  font-size: 12px;
+  margin: 0;
+}
+.cam-warn {
+  color: var(--cam-warn);
+  font-size: 12px;
+  margin: 0;
+}
+.cam-appt-row {
+  background: var(--cam-surface-2);
+  border: 1px solid var(--cam-border-soft);
+  border-radius: 3px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Outgoing Chat Cards */
+.cam-chat-card {
+  background: var(--cam-surface);
+  border: 1px solid var(--cam-accent);
+  border-radius: 4px;
+  padding: 10px 12px;
+  color: var(--cam-text);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  font-family: var(--cam-font);
+}
+.cam-chat-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--cam-border);
+}
+.cam-chat-head img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--cam-accent);
+  flex: 0 0 42px;
+}
+.cam-chat-head strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--cam-accent-soft);
+}
+.cam-chat-head small {
+  display: block;
+  font-size: 10px;
+  color: var(--cam-muted);
+  letter-spacing: 0.04em;
+}
+.cam-chat-to {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cam-accent);
+  margin-top: 6px;
+}
+.cam-chat-body {
+  margin: 10px 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.cam-chat-foot {
+  border-top: 1px solid var(--cam-border-soft);
+  padding-top: 5px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--cam-muted);
+}
